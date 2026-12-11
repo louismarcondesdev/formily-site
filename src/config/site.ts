@@ -34,7 +34,7 @@ export const site = {
   /** Domínio público. Defina NEXT_PUBLIC_SITE_URL em produção (canonical, sitemap, OG, JSON-LD). */
   url: env("NEXT_PUBLIC_SITE_URL") ?? "http://localhost:3000",
   urlIsConfigured: Boolean(env("NEXT_PUBLIC_SITE_URL")),
-  title: "Formily Farmácia de Manipulação | Cuidado personalizado em Campinas",
+  title: "Formily | Farmácia de Manipulação em Campinas",
   description:
     "Farmácia de manipulação em Campinas com atendimento personalizado, precisão técnica e cuidado em cada etapa. Solicite seu orçamento pelo WhatsApp.",
   locale: "pt_BR",
@@ -132,7 +132,7 @@ export const contact = {
   schema: {
     streetAddress: addressLine1 as string | null,
     city: "Campinas" as string | null,
-    // [CONFIRMAR] CEP: sem ele o JSON-LD não emite `address` (nunca preencher "de cabeça").
+    // [CONFIRMAR] CEP: sem ele o `address` do JSON-LD sai só com rua e cidade (nunca preencher "de cabeça").
     postalCode: "[CONFIRMAR: CEP]" as string | null,
     openingHours: ["Mo-Fr 09:00-18:00", "Sa 08:00-12:00"] as string[] | null,
   },

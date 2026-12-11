@@ -16,13 +16,14 @@ export function buildLocalBusinessSchema(): Record<string, unknown> {
   if (site.urlIsConfigured) data.url = site.url;
   if (isFilled(contact.phone)) data.telephone = contact.phone;
   if (isFilled(contact.email)) data.email = contact.email;
-  if (isFilled(s.streetAddress) && isFilled(s.city) && isFilled(s.postalCode)) {
+  // O CEP só entra quando confirmado (nunca preencher "de cabeça"); rua e cidade já bastam para um PostalAddress válido.
+  if (isFilled(s.streetAddress) && isFilled(s.city)) {
     data.address = {
       "@type": "PostalAddress",
       streetAddress: s.streetAddress,
       addressLocality: s.city,
       addressRegion: "SP",
-      postalCode: s.postalCode,
+      ...(isFilled(s.postalCode) ? { postalCode: s.postalCode } : {}),
       addressCountry: "BR",
     };
   }

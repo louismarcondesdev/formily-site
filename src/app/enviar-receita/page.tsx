@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { fillMessage, flags, whatsapp } from "@/config/site";
+import { pageMetadata } from "@/lib/seo";
 import { Container } from "@/components/formily/Section";
 import { Header } from "@/components/formily/Header";
 import { Footer } from "@/components/formily/Footer";
@@ -9,9 +10,11 @@ import { WhatsAppButton } from "@/components/formily/WhatsAppButton";
 import { PrescriptionForm } from "@/components/formily/PrescriptionForm";
 
 export const metadata: Metadata = {
-  title: "Enviar receita",
-  description: "Envie sua receita para a equipe da Formily e receba o retorno do seu orçamento pelo WhatsApp.",
-  alternates: { canonical: "/enviar-receita" },
+  ...pageMetadata({
+    title: "Enviar receita",
+    description: "Envie sua receita para a equipe da Formily e receba o retorno do seu orçamento pelo WhatsApp.",
+    path: "/enviar-receita",
+  }),
   robots: { index: flags.prescriptionForm },
 };
 

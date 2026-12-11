@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { pageMetadata } from "@/lib/seo";
 import { flags } from "@/config/site";
 import { saudeCapilar } from "@/config/jornada";
 import { Container } from "@/components/formily/Section";
@@ -11,11 +12,7 @@ import { WhatsAppButton } from "@/components/formily/WhatsAppButton";
 
 export function generateMetadata(): Metadata {
   if (!flags.subitems) return { robots: { index: false } };
-  return {
-    title: saudeCapilar.titulo,
-    description: saudeCapilar.descricao,
-    alternates: { canonical: saudeCapilar.path },
-  };
+  return pageMetadata({ title: saudeCapilar.titulo, description: saudeCapilar.descricao, path: saudeCapilar.path });
 }
 
 /** Uma página, duas portas de entrada (Emagrecimento e Pele e cabelos). Sem fórmulas, diagnóstico ou promessas. */

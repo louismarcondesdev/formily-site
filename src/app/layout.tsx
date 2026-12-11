@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { ogImage } from "@/lib/seo";
 import { site } from "@/config/site";
 import { ConsentScripts } from "@/components/formily/ConsentScripts";
 import { CookieConsent } from "@/components/formily/CookieConsent";
@@ -26,9 +27,9 @@ export const metadata: Metadata = {
     title: site.title,
     description: site.description,
     url: "/",
+    images: [ogImage],
   },
-  twitter: { card: "summary_large_image", title: site.title, description: site.description },
-  // TODO(og): adicionar imagem OG (1200x630) em public/seo/ e referenciar em openGraph.images.
+  twitter: { card: "summary_large_image", title: site.title, description: site.description, images: [ogImage.url] },
 };
 
 export const viewport: Viewport = {

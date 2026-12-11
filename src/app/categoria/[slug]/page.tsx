@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { pageMetadata } from "@/lib/seo";
 import { careAreas, fillMessage, findCareArea, flags, whatsapp } from "@/config/site";
 import { emagrecimentoSlug, jornadaEntrada, jornadaEtapas, linkCapilar, saudeCapilar } from "@/config/jornada";
 import { subgrupoBotao, subgruposDe, type Subgrupo } from "@/config/subgrupos";
@@ -19,11 +20,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const area = findCareArea((await params).slug);
   if (!area || !flags.subitems) return { robots: { index: false } };
-  return {
-    title: area.label,
-    description: area.summary,
-    alternates: { canonical: `/categoria/${area.slug}` },
-  };
+  // Títulos curtos ganham um complemento; descrições terminam com a chamada para o orçamento.
+  const title = area.label.length <= 28 ? `${area.label}: manipulados em Campinas` : area.label;
+  const resumo = /[.!?]$/.test(area.summary) ? area.summary : `${area.summary}.`;
+  return pageMetadata({ title, description: `${resumo} Solicite seu orçamento pelo WhatsApp.`, path: `/categoria/${area.slug}` });
 }
 
 type CardProps = {
@@ -85,8 +85,9 @@ function porNicho(lista: readonly Subgrupo[]) {
 
 export default async function CategoryPage({ params }: Props) {
   const area = findCareArea((await params).slug);
-  // Rascunho desligado ou slug inválido: volta para a home (nunca 404).
-  if (!area || !flags.subitems) redirect("/");
+  // Rascunho desligado: volta para a home (nunca 404). Com o rascunho ligado, slug inválido é 404 de verdade.
+  if (!flags.subitems) redirect("/");
+  if (!area) notFound();
 
   const lista = subgruposDe(area.slug);
   const jornada = area.slug === emagrecimentoSlug;
