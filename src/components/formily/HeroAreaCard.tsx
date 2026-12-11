@@ -16,13 +16,15 @@ type Props = {
   href: string;
   /** A cópia do carrossel fica fora da ordem de tabulação. */
   clone?: boolean;
+  /** Cards visíveis na primeira dobra (desktop): imagem sem lazy, pois pode ser o LCP. */
+  eager?: boolean;
 };
 
 /**
  * Card de área de atendimento do hero: ilustração em tela cheia (2:3, igual ao card),
  * com degradê branco na base para o texto manter contraste.
  */
-export function HeroAreaCard({ label, summary, icon, image, href, clone = false }: Props) {
+export function HeroAreaCard({ label, summary, icon, image, href, clone = false, eager = false }: Props) {
   const internal = href.startsWith("/");
   const Tag = internal ? Link : "a";
   return (
@@ -38,6 +40,7 @@ export function HeroAreaCard({ label, summary, icon, image, href, clone = false 
           src={image}
           alt=""
           fill
+          loading={eager ? "eager" : "lazy"}
           sizes="(min-width: 640px) 288px, 256px"
           className="object-cover"
         />

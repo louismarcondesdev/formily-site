@@ -10,9 +10,10 @@ import { WhatsAppButton } from "./WhatsAppButton";
 const areasWithImage = careAreas.items.flatMap((a) => (a.enabled && "image" in a ? [a] : []));
 
 const areaCards = (clone: boolean) =>
-  areasWithImage.map((a) => (
+  areasWithImage.map((a, i) => (
     <HeroAreaCard
       key={a.label}
+      eager={!clone && i < 4}
       label={a.label}
       summary={flags.subitems ? a.summary : undefined}
       icon={a.icon}

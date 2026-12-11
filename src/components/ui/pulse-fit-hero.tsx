@@ -4,7 +4,7 @@ import { Pause, Play } from "lucide-react";
 import { useRef, useState, type ReactNode } from "react";
 import { MotionConfig, motion, useAnimationFrame, useMotionValue } from "motion/react";
 import { cn } from "@/lib/utils";
-import { Reveal, RevealGroup, RevealItem } from "@/components/ui/scroll-reveal";
+import { Reveal } from "@/components/ui/scroll-reveal";
 
 type PulseFitHeroProps = {
   /** Id do <h1>, usado em aria-labelledby. */
@@ -42,8 +42,9 @@ export function PulseFitHero({
         )}
       >
         <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col items-center px-4 pb-12 pt-14 text-center sm:px-6 sm:pt-20 lg:pt-24">
-          <RevealGroup stagger={0.08} className="flex w-full flex-col items-center">
-            <RevealItem className="flex flex-col items-center gap-7">
+          {/* Título e subtítulo vêm visíveis no HTML (são o LCP); só os botões e a linha de apoio entram com fade CSS. */}
+          <div className="flex w-full flex-col items-center">
+            <div className="flex flex-col items-center gap-7">
               {eyebrow && (
                 <p className="inline-flex rounded-[8px] bg-fm-mint-soft px-4 py-1.5 text-xs font-bold uppercase tracking-[0.12em] text-fm-green-dark">
                   {eyebrow}
@@ -57,17 +58,17 @@ export function PulseFitHero({
                   </span>
                 ))}
               </h1>
-            </RevealItem>
-            <RevealItem as="p" className="mt-7 max-w-2xl text-balance text-[1.0625rem] leading-relaxed text-text-650 sm:text-xl lg:max-w-3xl lg:text-[1.375rem]">
+            </div>
+            <p className="mt-7 max-w-2xl text-balance text-[1.0625rem] leading-relaxed text-text-650 sm:text-xl lg:max-w-3xl lg:text-[1.375rem]">
               {subtitle}
-            </RevealItem>
+            </p>
             {actions && (
-              <RevealItem scale={0.98} className="mt-9 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row">
+              <div className="animate-fm-fade-up mt-9 flex w-full flex-col items-center gap-3 [animation-delay:120ms] sm:w-auto sm:flex-row">
                 {actions}
-              </RevealItem>
+              </div>
             )}
-            {footnote && <RevealItem className="mt-10">{footnote}</RevealItem>}
-          </RevealGroup>
+            {footnote && <div className="animate-fm-fade-up mt-10 [animation-delay:220ms]">{footnote}</div>}
+          </div>
         </div>
 
         {carousel && (
