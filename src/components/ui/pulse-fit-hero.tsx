@@ -2,7 +2,7 @@
 
 import { Pause, Play } from "lucide-react";
 import { useRef, useState, type ReactNode } from "react";
-import { MotionConfig, motion, useAnimationFrame, useMotionValue } from "motion/react";
+import { MotionConfig, motion, useAnimationFrame, useMotionValue, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/ui/scroll-reveal";
 
@@ -104,7 +104,10 @@ export function PulseFitMarquee({
   clonedItems: ReactNode;
   className?: string;
 }) {
-  const [paused, setPaused] = useState(false);
+  // Quem pede menos movimento começa com o carrossel parado; o botão continua podendo retomar.
+  const reduce = useReducedMotion();
+  const [userPaused, setUserPaused] = useState<boolean | null>(null);
+  const paused = userPaused ?? Boolean(reduce);
   const [interacting, setInteracting] = useState(false);
   const trackRef = useRef<HTMLDivElement>(null);
   const x = useMotionValue(0);
@@ -144,7 +147,7 @@ export function PulseFitMarquee({
       </motion.div>
       <button
         type="button"
-        onClick={() => setPaused((v) => !v)}
+        onClick={() => setUserPaused(!paused)}
         aria-pressed={paused}
         aria-label={paused ? "Retomar movimento dos cards" : "Pausar movimento dos cards"}
         className="absolute right-4 top-0 z-20 inline-flex size-9 items-center justify-center rounded-[10px] border border-fm-line bg-white/90 text-fm-indigo shadow-soft transition-colors hover:bg-fm-mint-soft"

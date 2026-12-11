@@ -9,7 +9,7 @@ import { DirectionsLink } from "./DirectionsLink";
 import { WhatsAppButton } from "./WhatsAppButton";
 
 const linkClass =
-  "inline-flex min-h-11 items-center rounded-sm text-[0.9375rem] font-semibold text-brand-950 underline-offset-4 hover:underline sm:text-base";
+  "inline-flex min-h-11 min-w-0 items-center rounded-sm text-[0.9375rem] [overflow-wrap:anywhere] font-semibold text-brand-950 underline-offset-4 hover:underline sm:text-base";
 
 function Block({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {
   return (
