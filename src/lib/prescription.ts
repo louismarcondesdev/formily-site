@@ -55,6 +55,20 @@ export function validateFiles(files: FileMeta[]): string | null {
   return null;
 }
 
+/** Confere a assinatura (magic bytes) do arquivo contra a extensão declarada. HEIC: caixa "ftyp" nos bytes 4-8. */
+export function matchesSignature(ext: string, b: Uint8Array): boolean {
+  const at = (o: number, s: string) => [...s].every((c, i) => b[o + i] === c.charCodeAt(0));
+  switch (ext) {
+    case "pdf": return at(0, "%PDF");
+    case "jpg":
+    case "jpeg": return b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff;
+    case "png": return b[0] === 0x89 && at(1, "PNG");
+    case "webp": return at(0, "RIFF") && at(8, "WEBP");
+    case "heic": return at(4, "ftyp");
+    default: return false;
+  }
+}
+
 export type FormErrors = Partial<Record<"name" | "whatsapp" | "email" | "files" | "consent", string>>;
 
 export function validateForm(input: { name: string; whatsapp: string; email: string; consent: boolean; files: FileMeta[] }): FormErrors {

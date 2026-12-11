@@ -2,7 +2,7 @@ import { randomUUID } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { NextResponse, type NextRequest } from "next/server";
-import { fileExt, normalizePhone, validateForm } from "@/lib/prescription";
+import { fileExt, MAX_TOTAL_BYTES, matchesSignature, normalizePhone, validateForm } from "@/lib/prescription";
 
 export const runtime = "nodejs";
 
@@ -27,8 +27,13 @@ export async function POST(req: NextRequest) {
   // Destino ainda não definido pela cliente (A-012): nunca descarta a receita em silêncio.
   if (!destino) return fail("Envio indisponível no momento. Fale com a equipe pelo WhatsApp.", 503);
 
+  // ponytail: x-forwarded-for só é confiável atrás da Vercel (ela o sobrescreve); fora dela, usar o IP do proxy.
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
   if (limited(ip)) return fail("Muitas tentativas. Tente novamente em alguns minutos.", 429);
+
+  // Recusa antes de ler o corpo: arquivos (limite) + margem para os campos do multipart.
+  const len = Number(req.headers.get("content-length"));
+  if (!Number.isFinite(len) || len <= 0 || len > MAX_TOTAL_BYTES + 256 * 1024) return fail("Envio grande demais.", 413);
 
   let form: FormData;
   try {
@@ -49,6 +54,12 @@ export async function POST(req: NextRequest) {
   };
   const errors = validateForm(input);
   if (Object.keys(errors).length) return NextResponse.json({ ok: false, errors }, { status: 422 });
+  // O tipo declarado pelo cliente não basta: confere a assinatura real de cada arquivo.
+  for (const f of files) {
+    if (!matchesSignature(fileExt(f.name), new Uint8Array(await f.slice(0, 16).arrayBuffer()))) {
+      return NextResponse.json({ ok: false, errors: { files: "O conteúdo de um arquivo não confere com o formato." } }, { status: 422 });
+    }
+  }
 
   if (destino === "local") {
     // Só para teste ponta a ponta. Receita é dado sensível: nunca gravar em disco de produção.
