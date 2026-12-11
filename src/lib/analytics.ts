@@ -12,7 +12,8 @@ export type TrackEventName =
   | "whatsapp_click_faq"
   | "whatsapp_click_contact_section"
   | "whatsapp_click_mobile_sticky"
-  | "directions_click";
+  | "directions_click"
+  | "prescription_submit_success"; // só após o servidor confirmar o envio; sem parâmetros (dado de saúde)
 
 type AnalyticsWindow = Window & {
   dataLayer?: Record<string, unknown>[];

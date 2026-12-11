@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
+import { trackEvent } from "@/lib/analytics";
 import Link from "next/link";
 import { ACCEPT, MAX_FILES, maskPhone, validateForm, type FormErrors } from "@/lib/prescription";
 import { WhatsAppButton } from "./WhatsAppButton";
@@ -39,7 +40,10 @@ export function PrescriptionForm({ pharmacistMessage }: { pharmacistMessage: str
     try {
       const res = await fetch("/api/receita", { method: "POST", body: data });
       const json = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; errors?: FormErrors };
-      if (res.ok && json.ok) return setStatus("done");
+      if (res.ok && json.ok) {
+        trackEvent("prescription_submit_success");
+        return setStatus("done");
+      }
       setStatus("idle");
       if (json.errors) {
         setErrors(json.errors);
