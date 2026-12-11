@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { site } from "@/config/site";
 import "./globals.css";
@@ -50,6 +51,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {children}
         {/* Web Vitals reais (LCP, INP, CLS) no painel da Vercel. Sem cookies; só envia dados na Vercel. */}
         <SpeedInsights />
+        {/* Web Analytics para rastrear visualizações de página e eventos customizados */}
+        <Analytics />
       </body>
     </html>
   );
