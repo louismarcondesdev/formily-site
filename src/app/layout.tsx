@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { site } from "@/config/site";
+import { ConsentScripts } from "@/components/formily/ConsentScripts";
+import { CookieConsent } from "@/components/formily/CookieConsent";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -50,6 +52,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {children}
         {/* Web Vitals reais (LCP, INP, CLS) no painel da Vercel. Sem cookies; só envia dados na Vercel. */}
         <SpeedInsights />
+        <ConsentScripts />
+        <CookieConsent />
       </body>
     </html>
   );

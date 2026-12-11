@@ -1,5 +1,6 @@
 import type { LegalSection } from "@/components/formily/LegalPage";
 import { cityState, contact, flags } from "@/config/site";
+import { ManageConsentButton } from "@/components/formily/CookieConsent";
 
 /** Conteúdo inicial — sujeito à validação jurídica/LGPD antes da publicação definitiva. */
 
@@ -70,10 +71,15 @@ export const cookies = {
     {
       title: "2. Cookies de análise e marketing",
       body: (
-        <p>
-          Caso a Formily adote ferramentas de métricas ou publicidade, elas serão listadas aqui e, quando exigido, dependerão do seu
-          consentimento.
-        </p>
+        <>
+          <p>
+            Usamos o Google Tag Manager e o Google Analytics 4 para medir visitas e cliques (por exemplo, nos botões de WhatsApp) e entender
+            como o site é usado. Essas ferramentas só gravam cookies e identificadores depois que você aceita no aviso de cookies; se você recusar,
+            o site funciona normalmente. O Google pode receber dados como endereço IP e páginas visitadas, conforme a política de privacidade do Google.
+          </p>
+          <p>Não enviamos ao Google seu nome, telefone, e-mail, receitas médicas nem o conteúdo das mensagens.</p>
+          <ManageConsentButton />
+        </>
       ),
     },
     {

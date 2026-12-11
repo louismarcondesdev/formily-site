@@ -45,6 +45,14 @@ export const site = {
  * todos os botões e links enviem sempre para este número. Formato: DDI+DDD+número, só dígitos.
  * Para um 2º número, adicione um item em `numbers` e use o `id` em `whatsappUrl(msg, id)`.
  */
+/** Rastreamento. O contêiner GTM carrega a tag do GA4; a tag só envia dados depois do consentimento. */
+export const analytics = {
+  gtmId: env("NEXT_PUBLIC_GTM_ID") ?? "GTM-KWVBXLTZ",
+  /** Só carrega em build de produção (não em `next dev`). */
+  enabled: process.env.NODE_ENV === "production",
+  consentStorageKey: "formily_consent",
+} as const;
+
 export const whatsapp = {
   numbers: [{ id: "principal", number: "5519999204440", display: "(19) 99920-4440", label: "Atendimento" }],
   defaultId: "principal",
