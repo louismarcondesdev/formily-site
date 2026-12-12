@@ -9,7 +9,7 @@ import { DirectionsLink } from "./DirectionsLink";
 import { WhatsAppButton } from "./WhatsAppButton";
 
 const linkClass =
-  "inline-flex min-h-11 items-center rounded-sm text-[0.9375rem] font-semibold text-brand-950 underline-offset-4 hover:underline sm:text-base";
+  "inline-flex min-h-11 min-w-0 items-center rounded-sm text-[0.9375rem] [overflow-wrap:anywhere] font-semibold text-brand-950 underline-offset-4 hover:underline sm:text-base";
 
 function Block({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {
   return (
@@ -42,7 +42,7 @@ export function ContactSection() {
         <SectionHeading id="contato-title" title="Contato e localização" subtitle="Fale com a nossa equipe ou visite a Formily." />
 
         {/* Mobile: título → CTA/contatos → mapa. Desktop: lado a lado. */}
-        <RevealGroup className="mt-14 grid gap-6 lg:grid-cols-2 lg:gap-8" stagger={0.1}>
+        <RevealGroup className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8" stagger={0.1}>
           <RevealItem className="flex flex-col rounded-[24px] border border-border-subtle bg-white p-7 sm:p-9">
             <h3 className="text-2xl font-extrabold text-brand-950">{contact.companyName}</h3>
             <p className="mt-1.5 text-text-650">Atendimento próximo, em {contact.city}.</p>

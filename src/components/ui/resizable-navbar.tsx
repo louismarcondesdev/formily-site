@@ -32,13 +32,13 @@ export const Navbar = ({
   useMotionValueEvent(scrollY, "change", (latest) => setVisible(latest > 40));
 
   return (
-    <div className={cn("sticky inset-x-0 top-0 z-40 w-full px-3 pb-2 pt-2 sm:px-4", className)}>
+    <header className={cn("sticky inset-x-0 top-0 z-40 w-full px-3 pb-2 pt-2 sm:px-4", className)}>
       {React.Children.map(children, (child) =>
         React.isValidElement(child)
           ? React.cloneElement(child as React.ReactElement<WithVisible>, { visible })
           : child,
       )}
-    </div>
+    </header>
   );
 };
 
@@ -57,7 +57,7 @@ export const NavBody = ({
       animate={{ height: visible ? 68 : 76 }}
       transition={reduce ? INSTANT : SPRING}
       className={cn(
-        "site-header relative z-[60] mx-auto hidden w-full max-w-[1200px] flex-row items-center justify-between rounded-[22px] px-5 lg:flex",
+        "site-header relative z-[60] mx-auto hidden w-full max-w-[1200px] flex-row items-center justify-between rounded-[22px] px-5 xl:flex",
         visible && "is-sticky",
         className,
       )}
@@ -84,7 +84,7 @@ export const NavItems = ({
       aria-label="Navegação principal"
       onMouseLeave={() => setHovered(null)}
       className={cn(
-        "pointer-events-none absolute inset-0 hidden flex-row items-center justify-center lg:flex",
+        "pointer-events-none absolute inset-0 hidden flex-row items-center justify-center xl:flex",
         className,
       )}
     >
@@ -134,7 +134,7 @@ export const MobileNav = ({
       animate={{ paddingTop: visible ? 6 : 10, paddingBottom: visible ? 6 : 10 }}
       transition={reduce ? INSTANT : SPRING}
       className={cn(
-        "site-header relative z-50 mx-auto flex w-full max-w-[1200px] flex-col items-center justify-between rounded-[20px] px-3 lg:hidden",
+        "site-header relative z-50 mx-auto flex w-full max-w-[1200px] flex-col items-center justify-between rounded-[20px] px-3 xl:hidden",
         visible && "is-sticky",
         className,
       )}
@@ -171,7 +171,11 @@ export const MobileNavMenu = ({
   useEffect(() => {
     if (!isOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        onClose();
+        // Devolve o foco ao botão do menu; sem isso ele cai no body quando estava num link do menu.
+        document.querySelector<HTMLElement>("[aria-controls='menu-mobile']")?.focus();
+      }
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);

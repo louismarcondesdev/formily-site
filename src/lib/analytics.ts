@@ -1,6 +1,6 @@
 /**
- * Camada de eventos abstraída. O projeto não tem analytics instalado; quando
- * houver GTM (dataLayer), GA4 (gtag) ou outro, os eventos já saem para eles.
+ * Camada de eventos abstraída. Em produção, o GTM carrega a tag do GA4 (ver ConsentScripts) e
+ * os eventos saem via gtag (consentimento aplicado pelo Consent Mode). Sem GTM, nada é enviado.
  * Também dispara um CustomEvent "formily:track" para integrações futuras.
  */
 export type TrackEventName =
@@ -12,11 +12,12 @@ export type TrackEventName =
   | "whatsapp_click_faq"
   | "whatsapp_click_contact_section"
   | "whatsapp_click_mobile_sticky"
-  | "directions_click";
+  | "directions_click"
+  | "prescription_submit_success"; // só após o servidor confirmar o envio; sem parâmetros (dado de saúde)
 
 type AnalyticsWindow = Window & {
   dataLayer?: Record<string, unknown>[];
-  gtag?: (command: "event", name: string, params?: Record<string, unknown>) => void;
+  gtag?: (command: "event", name: string, params?: Record<string, unknown>) => void; // definida por ConsentScripts
 };
 
 export function trackEvent(name: TrackEventName, params: Record<string, unknown> = {}): void {

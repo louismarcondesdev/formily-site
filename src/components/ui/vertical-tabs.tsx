@@ -63,7 +63,7 @@ export function VerticalTabs({ items, className }: { items: readonly VerticalTab
               <span aria-hidden="true" className="absolute inset-y-0 left-0 w-[2px] bg-fm-line">
                 <span className={cn("absolute inset-x-0 top-0 bg-fm-green transition-[height] duration-300 motion-reduce:transition-none", isActive ? "h-full" : "h-0")} />
               </span>
-              <span aria-hidden="true" className="mt-2 text-xs font-bold tabular-nums opacity-60">
+              <span aria-hidden="true" className="mt-2 text-xs font-bold tabular-nums">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <span className="flex flex-1 flex-col gap-2">
@@ -97,7 +97,7 @@ export function VerticalTabs({ items, className }: { items: readonly VerticalTab
             const isPrevious = i === previous;
             return (
               <Image
-                key={it.image}
+                key={`${i}-${it.image}`}
                 src={it.image}
                 alt={isActive ? it.alt : ""}
                 aria-hidden={!isActive}
@@ -114,7 +114,7 @@ export function VerticalTabs({ items, className }: { items: readonly VerticalTab
             );
           })}
 
-          <div className="absolute bottom-4 right-4 z-10 flex gap-2 md:bottom-6 md:right-6">
+          <div className="absolute bottom-4 right-4 z-30 flex gap-2 md:bottom-6 md:right-6">
             <button
               type="button"
               onClick={() => go(active - 1)}

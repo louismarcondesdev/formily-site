@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
-import { careAreas, hero } from "@/config/site";
+import { careAreas, fillMessage, flags, hero, whatsapp } from "@/config/site";
+import { whatsappUrl } from "@/lib/whatsapp";
 import { PulseFitHero, PulseFitMarquee } from "@/components/ui/pulse-fit-hero";
 import { HeroAreaCard } from "./HeroAreaCard";
 import { WhatsAppButton } from "./WhatsAppButton";
@@ -9,12 +10,19 @@ import { WhatsAppButton } from "./WhatsAppButton";
 const areasWithImage = careAreas.items.flatMap((a) => (a.enabled && "image" in a ? [a] : []));
 
 const areaCards = (clone: boolean) =>
-  areasWithImage.map((a) => (
+  areasWithImage.map((a, i) => (
     <HeroAreaCard
       key={a.label}
+      eager={!clone && i < 4}
       label={a.label}
+      summary={flags.subitems ? a.summary : undefined}
       icon={a.icon}
       image={a.image}
+      href={
+        flags.subitems
+          ? `/categoria/${a.slug}`
+          : whatsappUrl(fillMessage(whatsapp.messages.category, { categoria: a.label }))
+      }
       clone={clone}
     />
   ));
@@ -26,7 +34,7 @@ export function Hero() {
       subtitle={hero.text}
       actions={
         <>
-          <WhatsAppButton event="whatsapp_click_hero" size="lg">
+          <WhatsAppButton event="whatsapp_click_hero" size="lg" message={whatsapp.messages.prescription}>
             {hero.primaryCta}
           </WhatsAppButton>
           <Link
