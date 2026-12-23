@@ -18,12 +18,16 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ## Comandos
 - `npm run dev` / `npm run build` / `npm run start`
 - `npm run lint` / `npm run typecheck`
-- `npm run check` — lint + typecheck + build
+- `npm test` — testes de `src/lib/*.test.ts` (`node --test`)
+- `npm run check` — lint + typecheck + build (não inclui os testes)
 
 ## Estrutura
-- `src/app/` — página inicial, páginas legais, `robots.ts`, `sitemap.ts`, `globals.css`
+- `src/app/` — página inicial, páginas legais, `not-found.tsx`, `robots.ts`, `sitemap.ts`, `globals.css`
+- `src/app/categoria/[slug]/`, `src/app/cuidados/` — páginas de categoria e de conteúdo
+- `src/app/enviar-receita/` + `src/app/api/receita/` — formulário de receita e a rota que o recebe
 - `src/components/formily/` — componentes do site; `src/components/ui/` — primitivos shadcn
 - `src/config/site.ts` — dados do site; `contact` é a fonte única de contato
 - `src/config/legal.tsx` — conteúdo das páginas legais
-- `src/lib/` — analytics, schema, utils, whatsapp
+- `src/config/subgrupos.ts`, `src/config/jornada.ts` — textos da cliente, sem edição; leia as regras de publicação no topo de cada arquivo
+- `src/lib/` — analytics, prescription (validação da receita), schema, seo, utils, whatsapp
 - `docs/FORMILY_*.md` — setup, contato, design tokens, imagens e motion
