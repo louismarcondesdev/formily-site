@@ -1,0 +1,4 @@
+# Arquivos ignorados pelo git que o Claude Code copia para worktrees novas.
+# Mesma sintaxe do .gitignore. Hoje o projeto não tem nenhum .env para copiar;
+# se criar um, liste aqui o nome exato (ex.: .env.local).
+.claude/settings.local.json
